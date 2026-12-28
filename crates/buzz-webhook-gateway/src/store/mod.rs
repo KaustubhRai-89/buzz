@@ -39,6 +39,15 @@ pub enum Provider {
 }
 
 impl Provider {
+    /// Providers accepted for registration, independent of delivery host overrides.
+    pub(crate) const ALL: [Self; 5] = [
+        Self::Buildkite,
+        Self::Github,
+        Self::Launchdarkly,
+        Self::Pagerduty,
+        Self::Internal,
+    ];
+
     /// Stable storage and wire name.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -52,14 +61,7 @@ impl Provider {
 
     /// Inverse of [`Provider::as_str`].
     pub fn parse(value: &str) -> Option<Self> {
-        match value {
-            "buildkite" => Some(Provider::Buildkite),
-            "github" => Some(Provider::Github),
-            "launchdarkly" => Some(Provider::Launchdarkly),
-            "pagerduty" => Some(Provider::Pagerduty),
-            "internal" => Some(Provider::Internal),
-            _ => None,
-        }
+        Self::ALL.into_iter().find(|p| p.as_str() == value)
     }
 }
 
